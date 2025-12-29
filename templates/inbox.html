@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Входящие сообщения - Мессенджер{% endblock %}
+
+{% block content %}
+<div class="messages-container">
+    <h2>Входящие сообщения</h2>
+    
+    {% if messages %}
+    <div class="messages-list">
+        {% for msg in messages %}
+        <div class="message-card">
+            <div class="message-header">
+                <span class="message-sender">От: <strong>{{ msg[3] }}</strong></span>
+                <span class="message-date">{{ msg[2] }}</span>
+            </div>
+            <div class="message-body">
+                {{ msg[1] }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>У вас пока нет входящих сообщений</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+

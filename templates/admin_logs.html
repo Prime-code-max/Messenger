@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Логи - Админ-панель{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+    <h2>Административная страница - Протокол действий пользователей</h2>
+    <p class="admin-note">Логи сохраняются в форматах: TXT, JSON, XML</p>
+    
+    {% if logs %}
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>Время</th>
+                    <th>Действие</th>
+                    <th>Пользователь</th>
+                    <th>Детали</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.get('date', 'N/A') }}</td>
+                    <td>{{ log.get('time', 'N/A') }}</td>
+                    <td><strong>{{ log.get('action', 'N/A') }}</strong></td>
+                    <td>{{ log.get('username', 'N/A') }}</td>
+                    <td class="details-cell">{{ log.get('details', '') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>Логи не найдены</p>
+    </div>
+    {% endif %}
+    
+    <div class="admin-links">
+        <a href="{{ url_for('admin_users') }}" class="btn btn-secondary">Просмотр пользователей</a>
+        <a href="{{ url_for('admin_messages') }}" class="btn btn-secondary">Просмотр сообщений</a>
+    </div>
+</div>
+{% endblock %}
+

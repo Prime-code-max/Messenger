@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Отправить сообщение - Мессенджер{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-box">
+        <h2>Отправка сообщения</h2>
+        
+        {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+        
+        {% if success %}
+        <div class="alert alert-success">{{ success }}</div>
+        {% endif %}
+        
+        <form method="POST" action="{{ url_for('send_message') }}">
+            <div class="form-group">
+                <label for="receiver">Получатель (имя пользователя):</label>
+                <input type="text" id="receiver" name="receiver" required placeholder="Введите имя пользователя">
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Сообщение:</label>
+                <textarea id="message" name="message" rows="5" required placeholder="Введите ваше сообщение"></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Отправить сообщение</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

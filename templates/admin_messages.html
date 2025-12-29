@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Сообщения - Админ-панель{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+    <h2>Административная страница - Сообщения пользователей</h2>
+    
+    {% if messages %}
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Отправитель</th>
+                    <th>Получатель</th>
+                    <th>Сообщение</th>
+                    <th>Дата отправки</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for msg in messages %}
+                <tr>
+                    <td>{{ msg[0] }}</td>
+                    <td>{{ msg[1] }}</td>
+                    <td>{{ msg[2] }}</td>
+                    <td class="message-cell">{{ msg[3] }}</td>
+                    <td>{{ msg[4] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>Сообщения не найдены</p>
+    </div>
+    {% endif %}
+    
+    <div class="admin-links">
+        <a href="{{ url_for('admin_users') }}" class="btn btn-secondary">Просмотр пользователей</a>
+        <a href="{{ url_for('admin_logs') }}" class="btn btn-secondary">Просмотр логов</a>
+    </div>
+</div>
+{% endblock %}
+

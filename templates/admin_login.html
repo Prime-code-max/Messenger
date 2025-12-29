@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Вход администратора - Мессенджер{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-box">
+        <h2>Вход администратора</h2>
+        <p class="admin-note">Эта страница защищена паролем</p>
+        
+        {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+        
+        <form method="POST" action="{{ url_for('admin_login') }}">
+            <div class="form-group">
+                <label for="password">Пароль администратора:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Войти</button>
+        </form>
+        
+        <p class="form-link"><a href="{{ url_for('register') }}">Вернуться на главную</a></p>
+    </div>
+</div>
+{% endblock %}
+
